@@ -1,12 +1,13 @@
 import javax.swing.*;
 
-public class IDCardPreview{
-    public static void main(String[] args){
+public class IDCardPreview extends JFrame{
 
-        JFrame frame = new JFrame("Student ID Card");
-        frame.setSize(400,250);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLocationRelativeTo(null);
+    public IDCardPreview(){
+
+        setTitle("Student ID Card");
+        setSize(400,300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
 
         JLabel label = new JLabel(
                 "<html>"
@@ -16,9 +17,12 @@ public class IDCardPreview{
                 + "</html>", 
                 SwingConstants.CENTER
             );
+        add(label);
+    }
 
-        frame.add(label);
-        frame.setVisible(true);
-
+    public static void main(String[] args){
+        SwingUtilities.invokeLater(() -> {
+                    new IDCardPreview().setVisible(true);
+            });
     }
 }

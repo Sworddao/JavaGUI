@@ -10,11 +10,23 @@ public class Student{
         this.course = course;
     }
 
+    public String getStudentID(){
+        return studentID;
+    }
+
+    public String getName(){
+        return name;
+    }
+
+    public String getCourse(){
+        return course;
+    }
+
     public String getHTMLText(){
         return "<html>"
-        + "<h2>ID: " + studentID + "</h2>"
-        + "<h3>Name: " + name + "</h3>"
-        + "<h3>Course: " + course + "</h3>"
+        + "<h2>ID: " + getStudentID() + "</h2>"
+        + "<h3>Name: " + getName() + "</h3>"
+        + "<h3>Course: " + getCourse() + "</h3>"
         + "</html>";
     }
 }

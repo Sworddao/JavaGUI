@@ -8,15 +8,15 @@ public class StudentProfileViewer extends JFrame{
         setSize(400,300);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
+
+        JLabel label = new JLabel("Opened student profile viewer successfully", SwingConstants.CENTER);
+        add(label);        
     }
 
     public static void main(String[] args){
 
-        SwingUtilities.invokeLater(new Runnable(){
-                public void run(){
-                    StudentProfileViewer window = new StudentProfileViewer();
-                    window.setVisible(true);
-                }
+        SwingUtilities.invokeLater(() -> {
+                    new StudentProfileViewer().setVisible(true);
             });
     }
 }

@@ -1,17 +1,20 @@
 import javax.swing.*;
 
-public class LibraryNoticeWindow{
-    public static void main(String[] args){
+public class LibraryNoticeWindow extends JFrame{
 
-        JFrame frame = new JFrame();
-        frame.setTitle("Library Notice");
-        frame.setSize(400,300);
-        frame.setLocationRelativeTo(null);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        
+    public LibraryNoticeWindow(){
+        setTitle("Library Notice");
+        setSize(400,300);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+
         JLabel label = new JLabel("Library Opens at 7:00 AM", SwingConstants.CENTER);
+        add(label);
+    }
 
-        frame.add(label);
-        frame.setVisible(true);
+    public static void main(String[] args){
+        SwingUtilities.invokeLater(() -> {
+                    new LibraryNoticeWindow().setVisible(true);
+            });
     }
 }
